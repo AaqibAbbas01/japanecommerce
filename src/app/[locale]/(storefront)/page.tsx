@@ -4,7 +4,7 @@ import { getDb } from "@/db"
 import { products, categories, reviews } from "@/db/schema"
 import { eq, desc, avg, count } from "drizzle-orm"
 import { ProductCard } from "@/components/storefront/product-card"
-import { ArrowRight, BadgeCheck, Clock, Gem, Truck } from "lucide-react"
+import { ArrowRight, BadgeCheck, Clock, Gem, Mail, Scissors, Sparkles, Truck, Users } from "lucide-react"
 import Image from "next/image"
 import type { Locale } from "@/i18n/config"
 import { normalizeImageUrl } from "@/lib/utils"
@@ -44,13 +44,13 @@ const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => 
 
   return (
     <div className="bg-background">
-      <section className="border-b border-border/80 bg-white">
+      <section className="border-b border-border/80 bg-card">
         <div className="mx-auto grid max-w-[1440px] gap-6 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:grid-cols-4 lg:px-8">
           {[
-            { icon: Truck, title: "Complimentary delivery", body: "Fast shipping on qualifying orders" },
-            { icon: BadgeCheck, title: "Authenticated quality", body: "Every piece is inspected in-house" },
-            { icon: Gem, title: "Premium materials", body: "Silks, brocades, linens, and handwork" },
-            { icon: Clock, title: "Easy support", body: "Responsive help through your order" },
+            { icon: Truck, title: "Careful delivery", body: "Reliable dispatch for every handcrafted order" },
+            { icon: BadgeCheck, title: "Quality checked", body: "Every piece is reviewed before it reaches you" },
+            { icon: Gem, title: "Heritage details", body: "Traditional craft translated for modern wardrobes" },
+            { icon: Clock, title: "Responsive help", body: "Personal support for sizing and enquiries" },
           ].map((item) => (
             <div key={item.title} className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
@@ -69,12 +69,12 @@ const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => 
       <section className="mx-auto max-w-[1440px] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[oklch(0.61_0.16_42)]">{t("featuredSubtitle")}</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t("featuredSubtitle")}</p>
             <h2 className="text-3xl font-semibold sm:text-4xl">{t("featured")}</h2>
           </div>
           <Link
             href="/products"
-            className="hidden items-center gap-2 rounded-full border border-border bg-white px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:border-primary/30 hover:bg-secondary/60 sm:flex"
+            className="hidden items-center gap-2 rounded-full border border-border bg-card px-5 py-2.5 text-sm font-semibold shadow-sm transition hover:border-primary/30 hover:bg-secondary/60 sm:flex"
           >
             {t("viewAll")} <ArrowRight className="h-4 w-4" />
           </Link>
@@ -103,10 +103,10 @@ const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => 
       </section>
 
       {/* Shop by Category */}
-      <section className="bg-[oklch(0.955_0.011_86)] py-20">
+      <section className="bg-muted py-20">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[oklch(0.61_0.16_42)]">Explore the atelier</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">Explore the atelier</p>
             <h2 className="text-3xl font-semibold sm:text-4xl">
               {t("shopByCategory")}
             </h2>
@@ -138,23 +138,42 @@ const HomePage = async ({ params }: { params: Promise<{ locale: string }> }) => 
         </div>
       </section>
 
-      <section className="px-4 py-20 text-white sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 rounded-2xl bg-[oklch(0.23_0.043_55)] p-8 shadow-2xl shadow-black/10 sm:p-12 lg:flex-row lg:items-center">
-          <div className="max-w-2xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Ethnique standard</p>
-            <h2 className="text-4xl font-semibold leading-tight sm:text-5xl">
-              {t("heritage")}
-            </h2>
-            <p className="mt-4 max-w-xl text-base leading-7 text-white/72">
-              {t("heritageDesc")}
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 max-w-3xl">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              {t("aboutSubtitle")}
             </p>
+            <h2 className="text-3xl font-semibold sm:text-4xl">{t("aboutTitle")}</h2>
           </div>
-          <Link
-            href="/products"
-            className="shrink-0 rounded-full bg-white px-10 py-4 text-sm font-semibold text-foreground shadow-lg shadow-black/20 transition hover:bg-white/90"
-          >
-            {t("shopNow")}
-          </Link>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              { icon: Users, title: t("whoWeAre"), body: t("whoWeAreDesc") },
+              { icon: Scissors, title: t("whatWeDo"), body: t("whatWeDoDesc") },
+              { icon: Sparkles, title: t("history"), body: t("historyDesc") },
+              { icon: Mail, title: t("founders"), body: t("foundersDesc") },
+            ].map((item) => (
+              <article key={item.title} className="rounded-lg border border-border bg-card p-6 shadow-sm">
+                <item.icon className="mb-5 h-6 w-6 text-accent" />
+                <h3 className="text-lg font-semibold">{item.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">{item.body}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-10 flex flex-col gap-4 border-t border-border pt-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              <span className="font-semibold text-foreground">Email:</span>{" "}
+              <a href="mailto:Info@naazindocraft.com" className="hover:text-foreground">
+                Info@naazindocraft.com
+              </a>
+            </p>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            >
+              {t("shopNow")} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </section>
     </div>

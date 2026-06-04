@@ -34,8 +34,23 @@ export const GET = async (req: Request) => {
       matchesPlacement(banner.pagePath, pathname)
     )
 
-    return NextResponse.json({ banners: pageBanners })
+    return NextResponse.json(
+      { banners: pageBanners },
+      {
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
+    )
   } catch {
-    return NextResponse.json({ error: "INTERNAL" }, { status: 500 })
+    return NextResponse.json(
+      { error: "INTERNAL" },
+      {
+        status: 500,
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
+    )
   }
 }

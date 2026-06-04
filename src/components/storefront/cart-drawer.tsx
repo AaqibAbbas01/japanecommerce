@@ -122,18 +122,11 @@ export const CartDrawer = () => {
                 <span className="text-muted-foreground">{t("subtotal")}</span>
                 <span className="font-medium">{formatPrice(getTotal(), locale)}</span>
               </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-muted-foreground">{t("shipping")}</span>
-                <span className="font-medium text-emerald-600">{t("free")}</span>
-              </div>
               <Separator />
               <div className="flex justify-between text-base font-semibold">
                 <span>{t("total")}</span>
                 <span>{formatPrice(getTotal(), locale)}</span>
               </div>
-              <Button asChild size="lg" className="w-full" onClick={closeCart}>
-                <Link href="/checkout">{t("checkout")}</Link>
-              </Button>
               <Button variant="outline" className="w-full" onClick={closeCart} asChild>
                 <Link href="/products">{t("continueShopping")}</Link>
               </Button>

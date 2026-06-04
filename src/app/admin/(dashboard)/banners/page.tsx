@@ -24,8 +24,6 @@ const pagePlacements = [
   { value: "/categories/*", label: "All category pages" },
   { value: "/search", label: "Search page" },
   { value: "/wishlist", label: "Wishlist page" },
-  { value: "/checkout", label: "Checkout page" },
-  { value: "/orders", label: "Orders page" },
   { value: "/login", label: "Login page" },
   { value: "/register", label: "Register page" },
 ]

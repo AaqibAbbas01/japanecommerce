@@ -17,7 +17,7 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
   const name = locale === "ja" ? product.nameJa : product.nameEn
   const desc = locale === "ja" ? product.descriptionJa : product.descriptionEn
   return {
-    title: `${name} | Ethnique`,
+    title: `${name} | Naaz Indocraft`,
     description: desc.substring(0, 160),
     openGraph: { images: product.images[0] ? [product.images[0]] : [] },
   }

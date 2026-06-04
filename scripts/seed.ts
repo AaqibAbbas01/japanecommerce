@@ -385,8 +385,7 @@ const seed = async () => {
       titleJa: "ブライダルコレクション2026",
       subtitleEn: "Discover our exquisite handcrafted bridal wear",
       subtitleJa: "繊細な手作りのブライダルウェアをご覧ください",
-      imageUrl:
-        "https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=1920&q=85",
+      imageUrl: "/naaz-indocraft-landing-banner.png",
       linkUrl: "/categories/lehengas",
       ctaEn: "Shop Now",
       ctaJa: "今すぐ購入",
@@ -398,8 +397,7 @@ const seed = async () => {
       titleJa: "伝統を語るサリー",
       subtitleEn: "Handwoven silk sarees from across India",
       subtitleJa: "インド各地の手織りシルクサリー",
-      imageUrl:
-        "https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1920&q=85",
+      imageUrl: "/naaz-indocraft-landing-banner.png",
       linkUrl: "/categories/sarees",
       ctaEn: "Explore Sarees",
       ctaJa: "サリーを探す",
@@ -411,8 +409,7 @@ const seed = async () => {
       titleJa: "着物・浴衣コレクション",
       subtitleEn: "Authentic Japanese traditional wear",
       subtitleJa: "本格的な日本の伝統衣装",
-      imageUrl:
-        "https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=1920&q=85",
+      imageUrl: "/naaz-indocraft-landing-banner.png",
       linkUrl: "/categories/kimonos",
       ctaEn: "View Collection",
       ctaJa: "コレクションを見る",

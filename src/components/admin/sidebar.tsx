@@ -11,22 +11,17 @@ import {
   LayoutDashboard,
   Package,
   Layers,
-  ShoppingCart,
   Image as ImageIcon,
   Star,
   LogOut,
-  Store,
+  LayoutTemplate,
   Menu,
-  Bell,
-  ChevronDown,
-  User,
 } from "lucide-react"
 
 const navItems = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { href: "/admin/products", label: "Products", icon: Package },
   { href: "/admin/categories", label: "Categories", icon: Layers },
-  { href: "/admin/orders", label: "Orders", icon: ShoppingCart },
   { href: "/admin/banners", label: "Banners", icon: ImageIcon },
   { href: "/admin/reviews", label: "Reviews", icon: Star },
 ]
@@ -74,10 +69,10 @@ export const AdminSidebar = () => {
       <aside className="hidden lg:flex w-64 flex-col border-r bg-card/50 backdrop-blur-sm">
         <div className="flex h-16 items-center gap-2.5 border-b px-6">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-            <Store className="h-4 w-4 text-primary-foreground" />
+            <LayoutTemplate className="h-4 w-4 text-primary-foreground" />
           </div>
           <div>
-            <span className="font-serif text-lg font-bold tracking-tight">Ethnique</span>
+            <span className="text-base font-bold leading-tight tracking-tight">Naaz Indocraft</span>
             <p className="text-[10px] font-medium uppercase tracking-widest text-muted-foreground">Admin Panel</p>
           </div>
         </div>
@@ -91,8 +86,8 @@ export const AdminSidebar = () => {
             href="/en"
             className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-all"
           >
-            <Store className="h-4 w-4" />
-            View Store
+            <LayoutTemplate className="h-4 w-4" />
+            View Site
           </Link>
           <button
             onClick={handleLogout}
@@ -118,9 +113,9 @@ export const AdminSidebar = () => {
             <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
             <div className="flex h-14 items-center gap-2.5 border-b px-6">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-                <Store className="h-4 w-4 text-primary-foreground" />
+                <LayoutTemplate className="h-4 w-4 text-primary-foreground" />
               </div>
-              <span className="font-serif text-lg font-bold tracking-tight">Ethnique</span>
+              <span className="text-sm font-bold tracking-tight">Naaz Indocraft</span>
             </div>
             <ScrollArea className="flex-1 py-4">
               <NavLinks pathname={pathname} onNavigate={() => setMobileOpen(false)} />
@@ -131,8 +126,8 @@ export const AdminSidebar = () => {
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-muted transition-all"
               >
-                <Store className="h-4 w-4" />
-                View Store
+                <LayoutTemplate className="h-4 w-4" />
+                View Site
               </Link>
               <button
                 onClick={handleLogout}
@@ -145,9 +140,9 @@ export const AdminSidebar = () => {
           </SheetContent>
         </Sheet>
         <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-          <Store className="h-4 w-4 text-primary-foreground" />
+          <LayoutTemplate className="h-4 w-4 text-primary-foreground" />
         </div>
-        <span className="font-serif font-bold tracking-tight">Ethnique</span>
+        <span className="text-sm font-bold tracking-tight">Naaz Indocraft</span>
       </div>
     </>
   )

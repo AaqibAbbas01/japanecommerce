@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Button } from "@/components/ui/button"
-import { Store, Eye, EyeOff, AlertCircle, Loader2 } from "lucide-react"
+import { LayoutTemplate, Eye, EyeOff, AlertCircle, Loader2 } from "lucide-react"
 import "../admin.css"
 
 const AdminLoginPage = () => {
@@ -50,9 +50,9 @@ const AdminLoginPage = () => {
       <div className="w-full max-w-md space-y-6">
         <div className="flex flex-col items-center space-y-2 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary shadow-lg">
-            <Store className="h-6 w-6 text-primary-foreground" />
+            <LayoutTemplate className="h-6 w-6 text-primary-foreground" />
           </div>
-          <h1 className="font-serif text-2xl font-bold tracking-tight">Ethnique</h1>
+          <h1 className="text-2xl font-bold tracking-tight">Naaz Indocraft</h1>
           <p className="text-sm text-muted-foreground">Admin Dashboard</p>
         </div>
 
@@ -78,7 +78,7 @@ const AdminLoginPage = () => {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   autoComplete="email"
-                  placeholder="admin@ethnique.com"
+                  placeholder="admin@example.com"
                   className="h-11"
                 />
               </div>
@@ -121,7 +121,7 @@ const AdminLoginPage = () => {
         </Card>
 
         <p className="text-center text-xs text-muted-foreground">
-          Default credentials: admin@ethnique.com / admin123
+          Use your admin credentials to sign in
         </p>
       </div>
     </div>

@@ -4,32 +4,32 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(0.985 0.007 88);
-  --foreground: oklch(0.16 0.018 66);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.16 0.018 66);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.16 0.018 66);
-  --primary: oklch(0.23 0.043 55);
-  --primary-foreground: oklch(0.99 0.006 88);
-  --secondary: oklch(0.945 0.015 80);
-  --secondary-foreground: oklch(0.23 0.043 55);
-  --muted: oklch(0.955 0.011 86);
-  --muted-foreground: oklch(0.47 0.026 67);
-  --accent: oklch(0.74 0.125 52);
-  --accent-foreground: oklch(0.16 0.018 66);
+  --background: oklch(0.977 0.018 82);
+  --foreground: oklch(0.19 0.026 58);
+  --card: oklch(0.993 0.008 83);
+  --card-foreground: oklch(0.19 0.026 58);
+  --popover: oklch(0.993 0.008 83);
+  --popover-foreground: oklch(0.19 0.026 58);
+  --primary: oklch(0.29 0.047 55);
+  --primary-foreground: oklch(0.985 0.012 82);
+  --secondary: oklch(0.914 0.039 87);
+  --secondary-foreground: oklch(0.29 0.047 55);
+  --muted: oklch(0.944 0.025 83);
+  --muted-foreground: oklch(0.47 0.032 64);
+  --accent: oklch(0.62 0.13 43);
+  --accent-foreground: oklch(0.985 0.012 82);
   --destructive: oklch(0.56 0.19 25);
   --destructive-foreground: oklch(1 0 0);
-  --border: oklch(0.86 0.018 82);
-  --input: oklch(0.86 0.018 82);
-  --ring: oklch(0.58 0.112 49);
+  --border: oklch(0.84 0.032 80);
+  --input: oklch(0.84 0.032 80);
+  --ring: oklch(0.55 0.104 46);
   --radius: 0.5rem;
-  --nike-orange: oklch(0.61 0.16 42);
-  --chart-1: oklch(0.52 0.11 42);
-  --chart-2: oklch(0.48 0.08 170);
-  --chart-3: oklch(0.42 0.06 250);
-  --chart-4: oklch(0.65 0.11 94);
-  --chart-5: oklch(0.5 0.12 350);
+  --nike-orange: oklch(0.62 0.13 43);
+  --chart-1: oklch(0.56 0.112 43);
+  --chart-2: oklch(0.5 0.052 116);
+  --chart-3: oklch(0.38 0.047 63);
+  --chart-4: oklch(0.72 0.097 66);
+  --chart-5: oklch(0.44 0.071 30);
 }
 
 .dark {
@@ -80,9 +80,9 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
   --radius-sm: calc(var(--radius) - 0.25rem);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 0.25rem);
@@ -97,6 +97,7 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
